@@ -40,6 +40,8 @@ Chjkl 通过 macOS 的辅助功能权限监听并转换按键，无需安装键�
 open build/Chjkl.app
 ```
 
+源码按平台分别放在 `MacOS/` 和 `Windows/`，对应的按键状态测试放在 `Tests/MacOS/` 和 `Tests/Windows/`。
+
 本地构建使用当前机器架构。重编译后如需清除 Chjkl 的辅助功能授权记录，可先退出 App，再运行 `./scripts/reset-accessibility.sh`，然后在系统设置中重新授权。若有固定的签名证书，可通过 `CHJKL_SIGN_IDENTITY` 指定签名身份。
 
 推送指向待发布提交的 `vx.y.z` 标签会触发 GitHub Actions。测试和构建通过后，工作流会创建 Release，并上传 Apple Silicon ZIP 和 `SHA256SUMS.txt`。

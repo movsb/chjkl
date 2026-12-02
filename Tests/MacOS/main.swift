@@ -3,14 +3,14 @@ import CoreGraphics
 var mapper = Remapper()
 var checks = 0
 func check(_ condition: Bool, _ name: String) {
-    precondition(condition, name)
-    checks += 1
+	precondition(condition, name)
+	checks += 1
 }
 let right = Remapper.rightCommand | CGEventFlags.maskCommand.rawValue
 for (key, arrow) in Remapper.arrows {
-    check(mapper.translate(code: key, down: true, flags: right, enabled: true) == arrow, "mapping")
-    check(mapper.translate(code: key, down: true, flags: 0, enabled: false) == arrow, "repeat preserves decision")
-    check(mapper.translate(code: key, down: false, flags: 0, enabled: false) == arrow, "release after Command and pause")
+	check(mapper.translate(code: key, down: true, flags: right, enabled: true) == arrow, "mapping")
+	check(mapper.translate(code: key, down: true, flags: 0, enabled: false) == arrow, "repeat preserves decision")
+	check(mapper.translate(code: key, down: false, flags: 0, enabled: false) == arrow, "release after Command and pause")
 }
 check(mapper.translate(code: 4, down: true, flags: 0, enabled: true) == nil, "ordinary h")
 check(mapper.translate(code: 4, down: true, flags: right, enabled: true) == nil, "Command pressed after letter")

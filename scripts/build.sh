@@ -8,7 +8,7 @@ if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 fi
 app="$PWD/build/Chjkl.app"
 mkdir -p "$app/Contents/MacOS"
-swiftc -O -target "$(uname -m)-apple-macosx13.0" -module-cache-path /tmp/chjkl-module-cache Sources/Remapper.swift Sources/main.swift -o "$app/Contents/MacOS/Chjkl"
+swiftc -O -target "$(uname -m)-apple-macosx13.0" -module-cache-path /tmp/chjkl-module-cache MacOS/Remapper.swift MacOS/main.swift -o "$app/Contents/MacOS/Chjkl"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
