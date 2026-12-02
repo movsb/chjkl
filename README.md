@@ -104,5 +104,3 @@ build/windows-remapper-tests
 ## 发布
 
 推送指向待发布提交的 `vx.y.z` 标签会触发 GitHub Actions。工作流测试并构建 macOS Apple Silicon、Windows ARM64 和 Windows x64 版本，随后创建 Release 并上传 ZIP。
-
-macOS 压缩包的校验值位于 `SHA256SUMS.txt`；Windows 两种架构分别使用 `SHA256SUMS-win-arm64.txt` 和 `SHA256SUMS-win-x64.txt`。

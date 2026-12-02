@@ -52,8 +52,6 @@ jobs:
           mkdir -p dist
           archive="Chjkl-${RELEASE_TAG}-macOS-arm64.zip"
           ditto -c -k --sequesterRsrc --keepParent build/Chjkl.app "dist/$archive"
-          cd dist
-          shasum -a 256 "$archive" > SHA256SUMS.txt
 
       - name: Upload Release assets
         env:
@@ -62,9 +60,9 @@ jobs:
         shell: bash
         run: |
           if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" dist/*.zip dist/SHA256SUMS.txt --clobber
+            gh release upload "$RELEASE_TAG" dist/*.zip --clobber
           else
-            gh release create "$RELEASE_TAG" dist/*.zip dist/SHA256SUMS.txt \
+            gh release create "$RELEASE_TAG" dist/*.zip \
               --verify-tag --title "Chjkl $RELEASE_TAG" --generate-notes
           fi
 
@@ -88,12 +86,10 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           $archive = "Chjkl-${{ github.ref_name }}-Windows-${{ matrix.runtime }}.zip"
           Compress-Archive -Path 'build/windows/${{ matrix.runtime }}/*' -DestinationPath "dist/$archive"
-          $hash = (Get-FileHash "dist/$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  $archive" | Set-Content 'dist/SHA256SUMS-${{ matrix.runtime }}.txt' -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
           name: Windows-${{ matrix.runtime }}
-          path: dist/*
+          path: dist/*.zip
 
   release-windows:
     name: Upload Windows downloads
@@ -110,4 +106,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
-        run: gh release upload "$RELEASE_TAG" dist/* --clobber
+        run: gh release upload "$RELEASE_TAG" dist/*.zip --clobber
