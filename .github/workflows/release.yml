@@ -67,3 +67,47 @@ jobs:
             gh release create "$RELEASE_TAG" dist/*.zip dist/SHA256SUMS.txt \
               --verify-tag --title "Chjkl $RELEASE_TAG" --generate-notes
           fi
+
+  windows:
+    name: Build Windows ${{ matrix.runtime }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        runtime: [win-arm64, win-x64]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test and build
+        shell: pwsh
+        run: ./scripts/build-windows.ps1 -Runtime '${{ matrix.runtime }}'
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $archive = "Chjkl-${{ github.ref_name }}-Windows-${{ matrix.runtime }}.zip"
+          Compress-Archive -Path 'build/windows/${{ matrix.runtime }}/*' -DestinationPath "dist/$archive"
+          $hash = (Get-FileHash "dist/$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $archive" | Set-Content 'dist/SHA256SUMS-${{ matrix.runtime }}.txt' -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-${{ matrix.runtime }}
+          path: dist/*
+
+  release-windows:
+    name: Upload Windows downloads
+    needs: [package, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Windows-*
+          merge-multiple: true
+          path: dist
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release upload "$RELEASE_TAG" dist/* --clobber
