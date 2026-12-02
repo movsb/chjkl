@@ -91,7 +91,7 @@ open build/Chjkl.app
 ./scripts/build-windows.ps1 -Runtime win-x64
 ```
 
-脚本会构建程序并运行 x64 按键状态测试。程序输出在 `build/windows/win-arm64/` 或 `build/windows/win-x64/`。分支推送和 Pull Request 会触发两种架构的 Windows 构建检查。
+脚本使用 `MinSizeRel` 优先优化程序体积，启用 MSVC 链接时优化，并保留静态链接的 C++ 运行库；随后运行 x64 按键状态测试。程序输出在 `build/windows/win-arm64/` 或 `build/windows/win-x64/`。分支推送和 Pull Request 会触发两种架构的 Windows 构建检查。
 
 按键状态测试也可在支持 C++20 的 macOS 编译环境中运行：
 
