@@ -15,6 +15,12 @@ struct Remapper {
 		return target
 	}
 
+	mutating func releaseMappedKeys() -> [Int64] {
+		let targets = held.compactMap { key, target in key == target ? nil : target }
+		held.removeAll()
+		return targets
+	}
+
 	static func arrowFlags(_ raw: UInt64) -> CGEventFlags {
 		var flags = CGEventFlags(rawValue: raw & ~rightCommand)
 		if raw & leftCommand == 0 { flags.remove(.maskCommand) }
