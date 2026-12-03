@@ -6,16 +6,6 @@ Chjkl 把 Vim 的方向键手感带到日常应用里：macOS 按住**右 Comman
 
 **[下载 v2.0.0](https://github.com/movsb/chjkl/releases/tag/v2.0.0)** · [所有版本](https://github.com/movsb/chjkl/releases)
 
-## 选择下载包
-
-在 Release 的 Assets 中，按系统和架构选择：
-
-| 平台 | 下载包 | 适用环境 |
-| :--- | :--- | :--- |
-| macOS | `Chjkl-v2.0.0-macOS-arm64.zip` | Apple Silicon，macOS 13 或更新版本 |
-| Windows ARM64 | `Chjkl-v2.0.0-Windows-win-arm64.zip` | ARM64 Windows，包括 Apple Silicon 上的 UTM Windows 11 ARM64 |
-| Windows x64 | `Chjkl-v2.0.0-Windows-win-x64.zip` | Intel / AMD 64 位 Windows |
-
 ## 四个键，四个方向
 
 | 按住平台对应的组合键，再按 | H | J | K | L |
@@ -48,12 +38,6 @@ Chjkl 通过辅助功能权限监听并转换按键，无需安装键盘驱动�
 4. 右键通知区域的 Chjkl 图标，可暂停映射、设置登录时启动或退出。若移动了程序，请重新设置登录启动。
 
 单按右 Alt 会在松开时发送原始 Alt 按键。一次右 Alt 按住期间，若已使用 H/J/K/L 以外的 Alt 快捷键，该次组合会继续保持 Alt 快捷键行为；松开右 Alt 后恢复方向键映射。
-
-### 在 UTM 中使用
-
-在 Windows 内运行 Chjkl，并让键盘输入进入虚拟机。Mac 键盘通常使用**右 Option（⌥）**，它需要被 UTM 传成 Windows 的右 Alt。若输入仍由宿主机处理，请检查 UTM 的输入捕获和键盘转发设置。
-
-Windows ARM64 版已在 UTM 的 Windows 11 内完成原生编译和按键状态测试，并成功启动。右 Alt 组合键与具体输入法的交互仍需实际确认；中文输入、英文输入和候选框打开时的方向键行为可能不同。
 
 ## 遇到问题
 
